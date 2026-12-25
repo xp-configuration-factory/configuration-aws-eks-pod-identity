@@ -14,6 +14,25 @@ spec:
   - name: v1alpha1
     referenceable: true
     served: true
+    additionalPrinterColumns:
+    - name: Region
+      type: string
+      description: AWS region of the EKS cluster.
+      jsonPath: .spec.parameters.region
+    - name: Cluster
+      type: string
+      description: Name of the EKS cluster, empty until the pod identity association
+        reports it.
+      jsonPath: .status.podIdentity.clusterName
+    - name: SA Namespace
+      type: string
+      description: Kubernetes namespace of the service account in the EKS cluster.
+      jsonPath: .spec.parameters.serviceAccount.namespace
+    - name: Service Account
+      type: string
+      description: Kubernetes service account in the EKS cluster that is given the
+        IAM role.
+      jsonPath: .spec.parameters.serviceAccount.name
     schema:
       openAPIV3Schema:
         description: PodIdentity is the Schema for the PodIdentity API.
