@@ -1,4 +1,4 @@
-apiVersion: eks.aws.upbound.io/v1beta1
+apiVersion: eks.aws.m.upbound.io/v1beta1
 kind: PodIdentityAssociation
 metadata:
   annotations:
@@ -13,21 +13,12 @@ metadata:
   generateName: configuration-aws-eks-pod-identity-
   generation: 3
   labels:
-    crossplane.io/claim-name: ""
-    crossplane.io/claim-namespace: ""
     crossplane.io/composite: configuration-aws-eks-pod-identity
   name: configuration-aws-eks-pod-identity-hzpk2
-  ownerReferences:
-  - apiVersion: aws.platform.upbound.io/v1alpha1
-    blockOwnerDeletion: true
-    controller: true
-    kind: PodIdentity
-    name: configuration-aws-eks-pod-identity
-    uid: 82b8283a-15d4-47d9-ad08-d3e78984eeb5
+  namespace: default
   resourceVersion: "665157"
   uid: 3386d0d4-7b8b-4766-8eae-75cbd9e50a1c
 spec:
-  deletionPolicy: Delete
   forProvider:
     clusterName: configuration-aws-eks-pod-identity-cqdjn
     clusterNameRef:
@@ -44,13 +35,14 @@ spec:
       matchControllerRef: true
     serviceAccount: my-controller
     tags:
-      crossplane-kind: podidentityassociation.eks.aws.upbound.io
+      crossplane-kind: podidentityassociation.eks.aws.m.upbound.io
       crossplane-name: configuration-aws-eks-pod-identity-hzpk2
       crossplane-providerconfig: default
   initProvider: {}
   managementPolicies:
   - '*'
   providerConfigRef:
+    kind: ProviderConfig
     name: default
 status:
   atProvider:
@@ -62,11 +54,11 @@ status:
     roleArn: arn:aws:iam::12345678912:role/configuration-aws-eks-pod-identity-kq2dk
     serviceAccount: my-controller
     tags:
-      crossplane-kind: podidentityassociation.eks.aws.upbound.io
+      crossplane-kind: podidentityassociation.eks.aws.m.upbound.io
       crossplane-name: configuration-aws-eks-pod-identity-hzpk2
       crossplane-providerconfig: default
     tagsAll:
-      crossplane-kind: podidentityassociation.eks.aws.upbound.io
+      crossplane-kind: podidentityassociation.eks.aws.m.upbound.io
       crossplane-name: configuration-aws-eks-pod-identity-hzpk2
       crossplane-providerconfig: default
   conditions:
